@@ -67,7 +67,7 @@ app.use(VueOdontogram);
 | `showHalf` | `'full' \| 'upper' \| 'lower'` | `'full'` | Render full arch or half |
 | `maxTeeth` | `number` | `8` | Teeth per quadrant |
 | `archHeight` | `number` | auto (from `maxTeeth`) | Height of one arch in SVG units (`347` for 8 teeth, `75` for `square`) |
-| `chartWidth` | `number` | `409` (`900` for `square`) | Width in SVG units, cropped around the center |
+| `chartWidth` | `number` | auto (from `maxTeeth`) | Width in SVG units, cropped around the center (`409` for 8 teeth, `900` for `square`) |
 | `showNumbers` | `boolean` | `false` | Show the tooth numbers (follows `notation`) |
 | `numberPosition` | `'inside' \| 'outside'` | `'inside'` | Tooth numbers inside the arch/rows, or outside of them (the view box then gets extra room around the chart) |
 | `teethConditions` | `ToothConditionGroup[]` | — | Pre-color teeth by condition |

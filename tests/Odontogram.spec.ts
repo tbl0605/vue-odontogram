@@ -1,7 +1,7 @@
 import { flushPromises, mount } from "@vue/test-utils";
 import { describe, expect, it, vi } from "vitest";
 import Odontogram from "../src/components/Odontogram.vue";
-import { getViewBox } from "../src/getViewBox";
+import { getChartWidth, getViewBox } from "../src/getViewBox";
 import { frLabels } from "../src/labels";
 import {
 	convertFDIToNotation,
@@ -158,9 +158,18 @@ describe("Odontogram", () => {
 	it("shrinks the view box for a partial dentition", () => {
 		const wrapper = mount(Odontogram, { props: { maxTeeth: 5 } });
 
-		expect(wrapper.get("svg").attributes("viewBox")).toBe("0 0 409 314");
+		expect(wrapper.get("svg").attributes("viewBox")).toBe("27 0 355 314");
 		expect(getViewBox("circle", "full")).toBe("0 0 409 694");
 		expect(wrapper.html()).toContain("translate(0, -380) scale(1, -1)");
+
+		// The width follows the number of teeth too, in the rows layout as well.
+		const rows = (maxTeeth: number) =>
+			mount(Odontogram, { props: { layout: "square", maxTeeth } })
+				.get("svg")
+				.attributes("viewBox");
+		expect(rows(8)).toBe("0 0 900 150");
+		expect(rows(5)).toBe("178 0 544 150");
+		expect(getChartWidth("square", 5)).toBe(544);
 	});
 
 	it("accepts a custom arch height and chart width", () => {

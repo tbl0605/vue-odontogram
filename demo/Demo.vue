@@ -5,6 +5,7 @@ import {
 	defaultLabels,
 	frLabels,
 	getArchHeight,
+	getChartWidth,
 	getViewBox,
 	Odontogram,
 } from "../src";
@@ -193,7 +194,7 @@ function toSize(value: string | number) {
 
 // Valeurs automatiques, affichées en indication dans les champs.
 const autoArchHeight = computed(() => getArchHeight(layout.value, maxTeeth.value));
-const autoWidth = computed(() => (layout.value === "square" ? 900 : 409));
+const autoWidth = computed(() => getChartWidth(layout.value, maxTeeth.value));
 const currentViewBox = computed(() =>
 	getViewBox(layout.value, showHalf.value, {
 		maxTeeth: maxTeeth.value,

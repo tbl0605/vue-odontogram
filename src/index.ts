@@ -1,6 +1,6 @@
 import type { App, Plugin } from "vue";
 import Odontogram from "./components/Odontogram.vue";
-import { getArchHeight, getViewBox } from "./getViewBox";
+import { getArchHeight, getChartWidth, getViewBox } from "./getViewBox";
 import { LABEL_PADDING } from "./data";
 import { defaultLabels, frLabels } from "./labels";
 import "./styles.css";
@@ -11,6 +11,7 @@ export {
 	defaultLabels,
 	frLabels,
 	getArchHeight,
+	getChartWidth,
 	getViewBox,
 };
 export type * from "./types";

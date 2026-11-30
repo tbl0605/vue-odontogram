@@ -285,9 +285,19 @@ function toothLabel(id: string) {
 	);
 }
 
-function toothId(prefix: string, toothName: string) {
-	return `${prefix}${toothName}`;
-}
+// The visible quadrants, each with its teeth and their ids.
+const displayedQuadrants = computed(() =>
+	visibleQuadrants.value.map((quadrant, index) => {
+		const prefix = teethPrefix(index);
+		return {
+			quadrant,
+			teeth: filteredTeeth.value.map((tooth) => ({
+				tooth,
+				id: `${prefix}${tooth.name}`,
+			})),
+		};
+	}),
+);
 
 function isSelected(id: string) {
 	return selectedSet.value.has(id);
@@ -359,34 +369,32 @@ const viewBox = computed(() =>
 			<title>{{ text.odontogram }}</title>
 
 			<g
-				v-for="(quadrant, index) in visibleQuadrants"
+				v-for="{ quadrant, teeth } in displayedQuadrants"
 				:key="quadrant.name"
 				:transform="quadrantTransform(quadrant)"
 			>
 				<Tooth
-					v-for="tooth in filteredTeeth"
-					:key="toothId(teethPrefix(index), tooth.name)"
+					v-for="{ tooth, id } in teeth"
+					:key="id"
 					v-bind="tooth"
-					:name="toothId(teethPrefix(index), tooth.name)"
-					:selected="isSelected(toothId(teethPrefix(index), tooth.name))"
-					:condition="
-						conditionMap.get(toothId(teethPrefix(index), tooth.name))
-					"
+					:name="id"
+					:selected="isSelected(id)"
+					:condition="conditionMap.get(id)"
 					:read-only="readOnly"
-					:label="`${text.tooth} ${toothId(teethPrefix(index), tooth.name).replace('teeth-', '')}`"
+					:label="`${text.tooth} ${id.replace('teeth-', '')}`"
 					@click="handleToggle"
 					@keydown="handleKeyDown"
 					@hover="handleHover"
 					@leave="handleLeave"
 				>
 					<title>
-						{{ toothLabel(toothId(teethPrefix(index), tooth.name)) }}
+						{{ toothLabel(id) }}
 					</title>
 				</Tooth>
 				<template v-if="showNumbers">
 					<text
-						v-for="tooth in filteredTeeth"
-						:key="tooth.name"
+						v-for="{ tooth, id } in teeth"
+						:key="id"
 						class="odontogram-number"
 						:transform="numberTransform(tooth.name, quadrant.name)"
 						:font-size="(layout === 'circle' ? 16 : 14) * (notation === 'Palmer' && palmerStyle === 'text' ? 0.75 : 1)"
@@ -395,7 +403,7 @@ const viewBox = computed(() =>
 						pointer-events="none"
 						aria-hidden="true"
 					>
-						{{ toothLabel(toothId(teethPrefix(index), tooth.name)) }}
+						{{ toothLabel(id) }}
 					</text>
 				</template>
 			</g>
