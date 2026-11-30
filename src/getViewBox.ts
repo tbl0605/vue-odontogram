@@ -8,9 +8,12 @@ export interface ViewBoxOptions {
 	archHeight?: number;
 	/** Width of the chart, cropped around its center (default: the teeth). */
 	chartWidth?: number;
-	/** Extra room around the chart (outer sides only). */
+	/** Extra room around the chart (outer sides only). At least `VIEW_PADDING`. */
 	padding?: number;
 }
+
+/** Minimum room around the chart so CSS :focus-visible outlines are not clipped. */
+export const VIEW_PADDING = 24;
 
 // Height of one arch of the "circle" layout for 1 to 8 teeth per quadrant.
 const CIRCLE_ARCH_HEIGHTS = [87, 91, 108, 131, 157, 219, 275, 347];
@@ -43,12 +46,13 @@ export function getViewBox(
 		padding = 0,
 	}: ViewBoxOptions = {},
 ): string {
+	const pad = Math.max(padding, VIEW_PADDING);
 	const x = (FULL_WIDTH[layout] - chartWidth) / 2;
 
 	// The padding is added on the outer sides only (not between the two arches).
-	const top = showHalf === "lower" ? 0 : padding;
-	const bottom = showHalf === "upper" ? 0 : padding;
+	const top = showHalf === "lower" ? 0 : pad;
+	const bottom = showHalf === "upper" ? 0 : pad;
 	const y = showHalf === "lower" ? archHeight : 0;
 	const height = showHalf === "full" ? archHeight * 2 : archHeight;
-	return `${x - padding} ${y - top} ${chartWidth + 2 * padding} ${height + top + bottom}`;
+	return `${x - pad} ${y - top} ${chartWidth + 2 * pad} ${height + top + bottom}`;
 }

@@ -2,6 +2,7 @@
 import { computed, ref } from "vue";
 import {
 	LABEL_PADDING,
+	VIEW_PADDING,
 	defaultLabels,
 	frLabels,
 	getArchHeight,
@@ -196,7 +197,10 @@ function toSize(value: string | number) {
 const autoArchHeight = computed(() => getArchHeight(layout.value, maxTeeth.value));
 const autoWidth = computed(() => getChartWidth(layout.value, maxTeeth.value));
 const padding = computed(() =>
-	showNumbers.value && numberPosition.value === "outside" ? LABEL_PADDING : 0,
+	Math.max(
+		showNumbers.value && numberPosition.value === "outside" ? LABEL_PADDING : 0,
+		VIEW_PADDING,
+	),
 );
 const currentViewBox = computed(() =>
 	getViewBox(layout.value, showHalf.value, {

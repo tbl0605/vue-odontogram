@@ -48,8 +48,8 @@ describe("Odontogram", () => {
 		const viewBox = (props: object) =>
 			mount(Odontogram, { props }).get("svg").attributes("viewBox");
 
-		expect(viewBox({ showNumbers: true })).toBe("0 0 409 694");
-		expect(viewBox({ numberPosition: "outside" })).toBe("0 0 409 694");
+		expect(viewBox({ showNumbers: true })).toBe("-24 -24 457 742");
+		expect(viewBox({ numberPosition: "outside" })).toBe("-24 -24 457 742");
 		expect(viewBox({ showNumbers: true, numberPosition: "outside" })).toBe(
 			"-30 -30 469 754",
 		);
@@ -158,8 +158,8 @@ describe("Odontogram", () => {
 	it("shrinks the view box for a partial dentition", () => {
 		const wrapper = mount(Odontogram, { props: { maxTeeth: 5 } });
 
-		expect(wrapper.get("svg").attributes("viewBox")).toBe("27 0 355 314");
-		expect(getViewBox("circle", "full")).toBe("0 0 409 694");
+		expect(wrapper.get("svg").attributes("viewBox")).toBe("3 -24 403 362");
+		expect(getViewBox("circle", "full")).toBe("-24 -24 457 742");
 		expect(wrapper.html()).toContain("translate(0, -380) scale(1, -1)");
 
 		// The width follows the number of teeth too, in the rows layout as well.
@@ -167,8 +167,8 @@ describe("Odontogram", () => {
 			mount(Odontogram, { props: { layout: "square", maxTeeth } })
 				.get("svg")
 				.attributes("viewBox");
-		expect(rows(8)).toBe("0 0 900 150");
-		expect(rows(5)).toBe("178 0 544 150");
+		expect(rows(8)).toBe("-24 -24 948 198");
+		expect(rows(5)).toBe("154 -24 592 198");
 		expect(getChartWidth("square", 5)).toBe(544);
 	});
 
@@ -177,7 +177,7 @@ describe("Odontogram", () => {
 			props: { archHeight: 200, chartWidth: 309 },
 		});
 
-		expect(wrapper.get("svg").attributes("viewBox")).toBe("50 0 309 400");
+		expect(wrapper.get("svg").attributes("viewBox")).toBe("26 -24 357 448");
 	});
 
 	it("renders only upper or lower halves when requested", () => {

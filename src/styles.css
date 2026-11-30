@@ -21,6 +21,8 @@
 .Odontogram {
 	--odontogram-tooltip-bg: rgba(0, 0, 0, 0.85);
 	--odontogram-tooltip-fg: #fff;
+	/* Room for :focus-visible outline around edge teeth (Chrome clips inside the box). */
+	overflow: visible;
 }
 
 .Odontogram.dark-theme {
@@ -41,6 +43,8 @@
 	color: var(--base-blue);
 	fill: none;
 	transition: all ease-in 125ms;
+	/* Outline on a <g> is painted in CSS space; keep it from being clipped. */
+	overflow: visible;
 }
 
 .Odontogram[data-read-only="true"] {
@@ -112,12 +116,13 @@
 	backdrop-filter: blur(4px);
 }
 
-/* Mouse clicks focus the tooth (tabindex=0) but must not show the ring;
-   keep it for keyboard navigation. */
+/* Keyboard focus ring — CSS only (:focus-visible). Mouse clicks stay ring-free.
+   VIEW_PADDING + overflow:visible keep the outline inside the SVG CSS box. */
 .Odontogram g[role="option"]:focus:not(:focus-visible) {
 	outline: none;
 }
 
 .Odontogram g[role="option"]:focus-visible {
-	outline: 4px solid var(--dark-blue) !important;
+	outline: 4px solid var(--dark-blue);
+	outline-offset: 2px;
 }
