@@ -181,7 +181,7 @@ const conditions = computed<ToothConditionGroup[]>(() => [
 	},
 ]);
 
-// Vide = valeur automatique de la bibliothèque.
+// Empty = automatic value of the library.
 const archHeightInput = ref("");
 const chartWidthInput = ref("");
 const archHeight = computed(() => toSize(archHeightInput.value));
@@ -192,19 +192,32 @@ function toSize(value: string | number) {
 	return value !== "" && Number.isFinite(size) && size > 0 ? size : undefined;
 }
 
-// Valeurs automatiques, affichées en indication dans les champs.
+// Automatic values, shown as hints in the fields.
 const autoArchHeight = computed(() => getArchHeight(layout.value, maxTeeth.value));
 const autoWidth = computed(() => getChartWidth(layout.value, maxTeeth.value));
+const padding = computed(() =>
+	showNumbers.value && numberPosition.value === "outside" ? LABEL_PADDING : 0,
+);
 const currentViewBox = computed(() =>
 	getViewBox(layout.value, showHalf.value, {
 		maxTeeth: maxTeeth.value,
 		archHeight: archHeight.value,
 		chartWidth: chartWidth.value,
-		padding:
-			showNumbers.value && numberPosition.value === "outside"
-				? LABEL_PADDING
-				: 0,
+		padding: padding.value,
 	}),
+);
+
+// On-screen size of one SVG unit: 1px for the rows. The teeth of the arch layout
+// are about 1.18 times bigger in SVG units (ratio of the outline lengths), so
+// one unit is smaller there and the teeth look the same size in both layouts.
+const pixelsPerUnit = computed(() => (layout.value === "square" ? 1 : 1 / 1.18));
+// Width of the chart itself: it follows the view box, so the teeth keep the
+// same size whatever the dentition, the width or the number position.
+const chartPixelWidth = computed(() =>
+	Math.round(
+		((chartWidth.value ?? autoWidth.value) + 2 * padding.value) *
+			pixelsPerUnit.value,
+	),
 );
 
 const withConditions = ref(false);
@@ -228,8 +241,9 @@ function reset() {
 		<p class="intro">{{ t.intro }}</p>
 
 		<div class="layout">
-			<section class="chart" :class="{ wide: layout === 'square' }">
+			<section class="chart">
 				<Odontogram
+					:style="{ width: `${chartPixelWidth}px`, maxWidth: '100%' }"
 					v-model:selected="selected"
 					:notation="notation"
 					:palmer-style="palmerStyle"
@@ -485,12 +499,10 @@ body {
 }
 
 .demo .chart {
-	flex: 1 1 420px;
-	max-width: 560px;
-}
-
-.demo .chart.wide {
-	max-width: 900px;
+	/* Fixed width (the widest chart: rows of 8 teeth with the numbers outside),
+	   so that the panel does not move when the chart changes. */
+	flex: 0 0 960px;
+	max-width: 100%;
 }
 
 .demo .panel {
