@@ -68,6 +68,8 @@ export interface ToothProps {
 	readOnly?: boolean;
 	showLabel?: boolean;
 	label?: string;
+	/** SVG `<title>` of the tooth. A prop, not a slot: a slot inside a `v-for` makes Vue re-render every tooth. */
+	title?: string;
 }
 
 export type ToothConditionGroup = {

@@ -60,7 +60,7 @@ function handleLeave() {
 		@mouseleave="handleLeave"
 		@blur="handleLeave"
 	>
-		<slot />
+		<title v-if="title">{{ title }}</title>
 
 		<!-- outline -->
 		<path

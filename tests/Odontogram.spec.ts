@@ -388,3 +388,35 @@ describe("notation helpers", () => {
 		});
 	});
 });
+
+describe("Odontogram rendering", () => {
+	it("re-renders only the teeth that changed", async () => {
+		let updates = 0;
+		const wrapper = mount(Odontogram, {
+			global: {
+				mixins: [
+					{
+						updated() {
+							// biome-ignore lint/suspicious/noExplicitAny: reads the component name
+							if ((this as any).$options.__name === "Tooth") {
+								updates++;
+							}
+						},
+					},
+				],
+			},
+		});
+		await flushPromises();
+		updates = 0;
+
+		const tooth = wrapper.get("g.teeth-11");
+		await tooth.trigger("mouseenter");
+		await tooth.trigger("mouseleave");
+		// Hovering a tooth must not re-render the 32 teeth.
+		expect(updates).toBe(0);
+
+		await tooth.trigger("click");
+		// Selecting a tooth re-renders only this tooth.
+		expect(updates).toBe(1);
+	});
+});

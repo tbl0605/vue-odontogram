@@ -382,15 +382,12 @@ const viewBox = computed(() =>
 					:condition="conditionMap.get(id)"
 					:read-only="readOnly"
 					:label="`${text.tooth} ${id.replace('teeth-', '')}`"
+					:title="toothLabel(id)"
 					@click="handleToggle"
 					@keydown="handleKeyDown"
 					@hover="handleHover"
 					@leave="handleLeave"
-				>
-					<title>
-						{{ toothLabel(id) }}
-					</title>
-				</Tooth>
+				/>
 				<template v-if="showNumbers">
 					<text
 						v-for="{ tooth, id } in teeth"
