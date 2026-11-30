@@ -76,7 +76,7 @@ function handleLeave() {
 			:fill="fillColor()"
 			:d="shadowPath"
 			:data-colored="condition ? 'true' : undefined"
-			:style="{ opacity: condition ? 1 : undefined }"
+			:style="{ fillOpacity: condition ? 1 : undefined }"
 		/>
 
 		<!-- highlight lines -->

@@ -47,19 +47,21 @@
 	pointer-events: none;
 }
 
+/* `fill-opacity` instead of `opacity`: an `opacity` transition makes Firefox render
+   the path in an offscreen group, which shifts the mirrored teeth by a sub-pixel. */
 .Odontogram svg path:nth-of-type(2) {
-	opacity: 0;
+	fill-opacity: 0;
 	transition: all ease-in 200ms;
 }
 
 .Odontogram svg path[data-colored="true"] {
-	opacity: 1 !important;
+	fill-opacity: 1 !important;
 	transition: none;
 }
 
 .Odontogram g.selected path:nth-of-type(2) {
 	fill: var(--light-blue);
-	opacity: 1;
+	fill-opacity: 1;
 }
 
 .Odontogram g.selected path:first-of-type {
@@ -96,16 +98,24 @@
 
 .Odontogram g[class^="teeth-"]:hover path:nth-of-type(2) {
 	fill: var(--light-blue);
-	opacity: 1;
+	fill-opacity: 1;
 }
 
 .Odontogram .odontogram-number {
 	fill: var(--dark-blue);
+	/* No glyph snapping: the numbers must not shift when the browser re-layers the SVG (tooltip). */
+	text-rendering: geometricPrecision;
 }
 
 .odontogram-tooltip {
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 	backdrop-filter: blur(4px);
+}
+
+/* Mouse clicks focus the tooth (tabindex=0) but must not show the ring;
+   keep it for keyboard navigation. */
+.Odontogram g[role="option"]:focus:not(:focus-visible) {
+	outline: none;
 }
 
 .Odontogram g[role="option"]:focus-visible {
