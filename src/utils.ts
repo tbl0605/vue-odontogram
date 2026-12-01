@@ -285,18 +285,22 @@ export const oldquadrants: Array<{
 	name: "first" | "second" | "third" | "fourth";
 	transform: string;
 }> = [
+	// Upper Right
 	{
 		name: "first",
 		transform: "",
 	},
+	// Upper Left
 	{
 		name: "second",
 		transform: "scale(-1, 1) translate(-409, 0)",
 	},
+	// Lower Right
 	{
 		name: "third",
 		transform: "scale(1, -1) translate(0, -694)",
 	},
+	// Lower Left
 	{
 		name: "fourth",
 		transform: "scale(-1, -1) translate(-409, -694)",
