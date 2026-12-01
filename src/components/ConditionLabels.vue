@@ -48,7 +48,7 @@ withDefaults(
 					display: 'inline-block',
 				}"
 			/>
-			<span :style="{ textTransform: 'capitalize' }">{{ condition.label }}</span>
+			<span>{{ condition.label }}</span>
 		</li>
 	</ul>
 </template>

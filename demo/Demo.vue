@@ -7,6 +7,7 @@ import {
 	getChartWidth,
 	getLabels,
 	getViewBox,
+	localeCodes,
 	Odontogram,
 } from "../src";
 import type {
@@ -19,6 +20,16 @@ import type {
 	ToothDetail,
 } from "../src";
 
+const localeNames: Record<Locale, string> = {
+	en: "English",
+	fr: "Français",
+	de: "Deutsch",
+	es: "Español",
+	it: "Italiano",
+	pt: "Português",
+	nl: "Nederlands",
+};
+
 const selected = ref<string[]>([]);
 const details = ref<ToothDetail[]>([]);
 
@@ -27,8 +38,7 @@ const layout = ref<"circle" | "square">("circle");
 const theme = ref<Theme>("light");
 const maxTeeth = ref(8);
 const showHalf = ref<"full" | "upper" | "lower">("full");
-const french = ref(true);
-const locale = computed<Locale>(() => (french.value ? "fr" : "en"));
+const locale = ref<Locale>("fr");
 const showNumbers = ref(true);
 const showLabels = ref(false);
 const singleSelect = ref(false);
@@ -120,7 +130,8 @@ const messages = {
 		filling: "Filling",
 	},
 };
-const t = computed(() => messages[locale.value]);
+// Demo chrome stays en/fr; the odontogram uses the full `locale` set.
+const t = computed(() => messages[locale.value === "fr" ? "fr" : "en"]);
 const labels = computed(() => getLabels(locale.value));
 
 const layouts = computed(
@@ -375,18 +386,13 @@ function reset() {
 				<fieldset>
 					<legend>{{ t.language }}</legend>
 					<button
+						v-for="code in localeCodes"
+						:key="code"
 						type="button"
-						:class="{ active: !french }"
-						@click="french = false"
+						:class="{ active: locale === code }"
+						@click="locale = code"
 					>
-						English
-					</button>
-					<button
-						type="button"
-						:class="{ active: french }"
-						@click="french = true"
-					>
-						Français
+						{{ localeNames[code] }}
 					</button>
 				</fieldset>
 

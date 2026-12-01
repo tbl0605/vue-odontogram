@@ -2,9 +2,12 @@ import { flushPromises, mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Odontogram from "../src/components/Odontogram.vue";
 import { getChartWidth, getViewBox } from "../src/getViewBox";
+import { VueOdontogram } from "../src/index";
 import {
 	getDefaultLocale,
 	getLabels,
+	localeCodes,
+	resolveLabels,
 	setDefaultLocale,
 } from "../src/labels";
 import {
@@ -163,6 +166,8 @@ describe("Odontogram", () => {
 				showLabels: true,
 			},
 		});
+		// `locale` must be a declared runtime prop (not a fallthrough attr).
+		expect(french.props("locale")).toBe("fr");
 		expect(french.get("[role=listbox]").attributes("aria-label")).toBe(
 			"Odontogramme",
 		);
@@ -211,6 +216,27 @@ describe("Odontogram", () => {
 		// Nested palmer overrides merge; other quadrants stay French.
 		expect(palmer[0]).toBe("1XX");
 		expect(palmer[8]).toBe("1SG");
+
+		expect(localeCodes.length).toBeGreaterThan(0);
+		expect(localeCodes).toContain("en");
+		expect(localeCodes).toContain("fr");
+		expect(resolveLabels("en", { tooth: "Unit" }).toothTypes).toBeUndefined();
+		expect(resolveLabels("fr", { tooth: "Piece" }).toothTypes?.["Canine"]).toBe(
+			"Canine",
+		);
+
+		// Plugin locale and setDefaultLocale share the same reactive ref.
+		const withPlugin = mount(Odontogram, {
+			global: { plugins: [[VueOdontogram, { locale: "de" }]] },
+		});
+		expect(withPlugin.get("[role=listbox]").attributes("aria-label")).toBe(
+			"Odontogramm",
+		);
+		setDefaultLocale("it");
+		await withPlugin.vm.$nextTick();
+		expect(withPlugin.get("[role=listbox]").attributes("aria-label")).toBe(
+			"Odontogramma",
+		);
 	});
 
 	it("shrinks the view box for a partial dentition", () => {

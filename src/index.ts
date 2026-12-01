@@ -10,7 +10,9 @@ import { LABEL_PADDING } from "./data";
 import {
 	getDefaultLocale,
 	getLabels,
+	localeCodes,
 	locales,
+	odontogramLocale,
 	resolveLabels,
 	setDefaultLocale,
 } from "./labels";
@@ -22,10 +24,12 @@ export {
 	VIEW_PADDING,
 	Odontogram,
 	locales,
+	localeCodes,
 	getLabels,
 	resolveLabels,
 	getDefaultLocale,
 	setDefaultLocale,
+	odontogramLocale,
 	getArchHeight,
 	getChartWidth,
 	getViewBox,
@@ -35,7 +39,7 @@ export type * from "./types";
 export default Odontogram;
 
 export interface VueOdontogramOptions {
-	/** Global default locale for every `<Odontogram>` without a `locale` prop. */
+	/** Sets the shared default locale (`setDefaultLocale` / `odontogramLocale`). */
 	locale?: Locale;
 }
 

@@ -50,12 +50,15 @@ app.use(VueOdontogram, { locale: "fr" }); // optional global default
 
 ## Locales
 
-Built-in texts live in `locales.json` (`en`, `fr`, `de`, `es`, `it`, `pt`, `nl`), including locale-specific Palmer quadrant abbreviations. Pick a language globally or per component:
+Built-in texts live in `locales.json` (any key becomes a `Locale`), including locale-specific Palmer quadrant abbreviations.
+
+Resolution order: prop `locale` → shared default (`setDefaultLocale` / `app.use(VueOdontogram, { locale })`) → `"en"`.
 
 ```ts
-import { setDefaultLocale } from "vue-odontogram";
+import { localeCodes, setDefaultLocale } from "vue-odontogram";
 
-setDefaultLocale("fr"); // every Odontogram without a `locale` prop
+setDefaultLocale("fr"); // updates every Odontogram without a `locale` prop
+localeCodes; // sorted keys of locales.json
 ```
 
 ```vue
@@ -89,8 +92,8 @@ setDefaultLocale("fr"); // every Odontogram without a `locale` prop
 | `teethConditions` | `ToothConditionGroup[]` | — | Pre-color teeth by condition |
 | `readOnly` | `boolean` | `false` | Disable interaction |
 | `showLabels` | `boolean` | `false` | Show condition legend |
-| `locale` | `'en' \| 'fr' \| 'de' \| 'es' \| 'it' \| 'pt' \| 'nl'` | global default (`'en'`, or `setDefaultLocale` / plugin option) | Built-in translation set from `locales.json` |
-| `labels` | `Partial<OdontogramLabels>` | — | Partial override of the texts resolved from `locale`. `toothTypes` translates the tooth type shown in the tooltip (`ToothDetail.type` stays in English). `palmerQuadrants` are the Palmer text abbreviations for that locale (e.g. `UR`/`UL`/`LL`/`LR` in `en`, `SD`/`SG`/`IG`/`ID` in `fr`) |
+| `locale` | `Locale` (keys of `locales.json`) | global default (`'en'`, or `setDefaultLocale` / plugin option) | Built-in translation set from `locales.json` |
+| `labels` | `OdontogramLabelsOverride` | — | Partial override of the texts resolved from `locale` (nested `palmerQuadrants` / `toothTypes` are deep-merged). `toothTypes` translates the tooth type in the tooltip (`ToothDetail.type` stays in English). |
 | `layout` | `'circle' \| 'square'` | `'circle'` | Arch or linear layout |
 | `style` | `CSSProperties` | — | Inline styles on wrapper |
 

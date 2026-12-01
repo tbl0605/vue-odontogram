@@ -1,4 +1,5 @@
 import type { CSSProperties } from "vue";
+import type localesJson from "./locales.json";
 
 export type Notation = "FDI" | "Universal" | "Palmer";
 
@@ -10,8 +11,8 @@ export type NumberPosition = "inside" | "outside";
 
 export type Theme = "light" | "dark";
 
-/** Built-in translation locales (`src/locales.json`). */
-export type Locale = "en" | "fr" | "de" | "es" | "it" | "pt" | "nl";
+/** Built-in translation locales — keys of `src/locales.json`. */
+export type Locale = keyof typeof localesJson;
 
 export type Placement =
 	| "top"
@@ -49,6 +50,17 @@ export interface OdontogramLabels {
 	legend: string;
 	toothTypes?: Record<string, string>;
 }
+
+/**
+ * Partial override of `OdontogramLabels`.
+ * Nested `palmerQuadrants` / `toothTypes` may also be partial (deep-merged).
+ */
+export type OdontogramLabelsOverride = Partial<
+	Omit<OdontogramLabels, "palmerQuadrants" | "toothTypes">
+> & {
+	palmerQuadrants?: Partial<OdontogramLabels["palmerQuadrants"]>;
+	toothTypes?: OdontogramLabels["toothTypes"];
+};
 
 export interface OdontogramColors {
 	darkBlue?: string;
@@ -104,10 +116,10 @@ export interface OdontogramProps {
 	teethConditions?: ToothConditionGroup[];
 	readOnly?: boolean;
 	showLabels?: boolean;
-	/** Built-in locale. Overrides the global default from `setDefaultLocale`. */
+	/** Built-in locale. Overrides the app / global default. */
 	locale?: Locale;
-	/** Partial override of the texts resolved from `locale` / the global default. */
-	labels?: Partial<OdontogramLabels>;
+	/** Partial override of the texts resolved from `locale` / the default. */
+	labels?: OdontogramLabelsOverride;
 	layout?: "circle" | "square";
 	style?: CSSProperties;
 }

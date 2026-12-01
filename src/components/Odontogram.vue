@@ -8,8 +8,9 @@ import {
 	teethPaths,
 } from "../data";
 import { getArchHeight, getViewBox } from "../getViewBox";
-import { resolveLabels } from "../labels";
+import { odontogramLocale, resolveLabels } from "../labels";
 import type {
+	Locale,
 	OdontogramEmits,
 	OdontogramProps,
 	ToothConditionGroup,
@@ -28,7 +29,15 @@ import ConditionLabels from "./ConditionLabels.vue";
 import OdontogramTooltip from "./OdontogramTooltip.vue";
 import Tooth from "./Tooth.vue";
 
-const props = withDefaults(defineProps<OdontogramProps>(), {
+/**
+ * `locale` as `string` here so Vue macros emit a runtime prop.
+ * (`Locale = keyof typeof locales.json` is not resolvable by the macros, so
+ * `defineProps<OdontogramProps>()` alone would drop it.) Public typings still
+ * expose `locale?: Locale` via `OdontogramProps`.
+ */
+type Props = Omit<OdontogramProps, "locale"> & { locale?: string };
+
+const props = withDefaults(defineProps<Props>(), {
 	defaultSelected: () => [],
 	singleSelect: false,
 	name: "teeth",
@@ -51,7 +60,13 @@ const props = withDefaults(defineProps<OdontogramProps>(), {
 
 const emit = defineEmits<OdontogramEmits>();
 
-const text = computed(() => resolveLabels(props.locale, props.labels));
+/** Prop `locale` wins; otherwise `setDefaultLocale` / `odontogramLocale`. */
+const text = computed(() =>
+	resolveLabels(
+		(props.locale as Locale | undefined) ?? odontogramLocale.value,
+		props.labels,
+	),
+);
 
 const teethpath = computed(() =>
 	props.layout === "circle" ? teethPaths : NewTeethPaths,
