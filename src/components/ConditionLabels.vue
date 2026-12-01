@@ -5,9 +5,12 @@ withDefaults(
 	defineProps<{
 		conditions?: ToothConditionGroup[];
 		labelClass?: string;
+		/** Accessible name of the legend list. */
+		ariaLabel?: string;
 	}>(),
 	{
 		labelClass: "",
+		ariaLabel: "",
 	},
 );
 </script>
@@ -23,7 +26,7 @@ withDefaults(
 			fontSize: '14px',
 			flexWrap: 'wrap',
 		}"
-		aria-label="Tooth condition legend"
+		:aria-label="ariaLabel || undefined"
 	>
 		<li
 			v-for="condition in conditions"

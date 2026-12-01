@@ -11,6 +11,7 @@ import {
 	getDefaultLocale,
 	getLabels,
 	locales,
+	resolveLabels,
 	setDefaultLocale,
 } from "./labels";
 import type { Locale } from "./types";
@@ -22,6 +23,7 @@ export {
 	Odontogram,
 	locales,
 	getLabels,
+	resolveLabels,
 	getDefaultLocale,
 	setDefaultLocale,
 	getArchHeight,

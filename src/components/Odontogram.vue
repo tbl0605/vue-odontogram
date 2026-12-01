@@ -8,7 +8,7 @@ import {
 	teethPaths,
 } from "../data";
 import { getArchHeight, getViewBox } from "../getViewBox";
-import { getLabels } from "../labels";
+import { resolveLabels } from "../labels";
 import type {
 	OdontogramEmits,
 	OdontogramProps,
@@ -51,10 +51,7 @@ const props = withDefaults(defineProps<OdontogramProps>(), {
 
 const emit = defineEmits<OdontogramEmits>();
 
-const text = computed(() => ({
-	...getLabels(props.locale),
-	...props.labels,
-}));
+const text = computed(() => resolveLabels(props.locale, props.labels));
 
 const teethpath = computed(() =>
 	props.layout === "circle" ? teethPaths : NewTeethPaths,
@@ -426,5 +423,6 @@ const viewBox = computed(() =>
 			:conditions="teethConditions"
 			:aria-label="text.legend"
 		/>
+
 	</div>
 </template>

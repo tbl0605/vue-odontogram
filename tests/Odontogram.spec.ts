@@ -185,12 +185,32 @@ describe("Odontogram", () => {
 			"Odontogramme",
 		);
 
+		// Global locale is reactive for already-mounted instances without `locale`.
+		const live = mount(Odontogram);
+		expect(live.get("[role=listbox]").attributes("aria-label")).toBe(
+			"Odontogramme",
+		);
+		setDefaultLocale("en");
+		await live.vm.$nextTick();
+		expect(live.get("[role=listbox]").attributes("aria-label")).toBe(
+			"Odontogram",
+		);
+
 		const overridden = mount(Odontogram, {
-			props: { locale: "fr", labels: { tooth: "Piece" } },
+			props: {
+				locale: "fr",
+				showNumbers: true,
+				notation: "Palmer",
+				labels: { tooth: "Piece", palmerQuadrants: { "1": "XX" } },
+			},
 		});
 		expect(overridden.get('[class~="teeth-11"]').attributes("aria-label")).toBe(
 			"Piece 11",
 		);
+		const palmer = overridden.findAll("text").map((text) => text.text());
+		// Nested palmer overrides merge; other quadrants stay French.
+		expect(palmer[0]).toBe("1XX");
+		expect(palmer[8]).toBe("1SG");
 	});
 
 	it("shrinks the view box for a partial dentition", () => {
