@@ -123,12 +123,17 @@ localeCodes; // sorted keys of locales.json
 ```ts
 import Odontogram, {
   Odontogram,
+  convertToothNotation,
   getLabels,
   getViewBox,
   setDefaultLocale,
   OdontogramPlugin,
 } from "vue-odontogram";
 import type { Locale, ToothDetail, Notation, Theme } from "vue-odontogram";
+
+convertToothNotation(16, "FDI", "Universal"); // "3"
+convertToothNotation(3, "Universal", "FDI"); // "16"
+convertToothNotation("1UR", "Palmer", "FDI"); // "11"
 ```
 
 ## Local development

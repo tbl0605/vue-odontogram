@@ -1,10 +1,182 @@
-import { getLabels } from "./labels";
+import { getLabels, locales } from "./labels";
 import type {
 	Notation,
 	OdontogramColors,
 	PalmerStyle,
 	Placement,
 } from "./types";
+
+/** Permanent teeth: FDI → Universal numbering. */
+const FDI_TO_UNIVERSAL: Record<string, number> = {
+	"11": 8,
+	"12": 7,
+	"13": 6,
+	"14": 5,
+	"15": 4,
+	"16": 3,
+	"17": 2,
+	"18": 1,
+	"21": 9,
+	"22": 10,
+	"23": 11,
+	"24": 12,
+	"25": 13,
+	"26": 14,
+	"27": 15,
+	"28": 16,
+	"31": 24,
+	"32": 23,
+	"33": 22,
+	"34": 21,
+	"35": 20,
+	"36": 19,
+	"37": 18,
+	"38": 17,
+	"41": 25,
+	"42": 26,
+	"43": 27,
+	"44": 28,
+	"45": 29,
+	"46": 30,
+	"47": 31,
+	"48": 32,
+};
+
+const UNIVERSAL_TO_FDI: Record<string, string> = Object.fromEntries(
+	Object.entries(FDI_TO_UNIVERSAL).map(([fdi, universal]) => [
+		String(universal),
+		fdi,
+	]),
+);
+
+const PALMER_CORNER_TO_QUADRANT: Record<string, string> = {
+	"⌋": "1",
+	"⌊": "2",
+	"⌈": "3",
+	"⌉": "4",
+};
+
+const PALMER_QUADRANT_TO_CORNER: Record<string, string> = {
+	"1": "⌋",
+	"2": "⌊",
+	"3": "⌈",
+	"4": "⌉",
+};
+
+function normalizeToothId(tooth: string | number): string {
+	return String(tooth)
+		.trim()
+		.replace(/^teeth-/i, "")
+		.replace(/\s+/g, "");
+}
+
+function isFdiPermanent(num: string): boolean {
+	return /^[1-4][1-8]$/.test(num);
+}
+
+/** Resolve a Palmer text abbreviation (UR, SD, …) to an FDI quadrant. */
+function quadrantFromPalmerAbbr(
+	abbr: string,
+	preferred?: Record<string, string>,
+): string | undefined {
+	const upper = abbr.toUpperCase();
+	const tables = [
+		preferred,
+		getLabels().palmerQuadrants,
+		...Object.values(locales).map((labels) => labels.palmerQuadrants),
+	];
+	for (const table of tables) {
+		if (!table) {
+			continue;
+		}
+		for (const [quadrant, code] of Object.entries(table)) {
+			if (code.toUpperCase() === upper) {
+				return quadrant;
+			}
+		}
+	}
+	return undefined;
+}
+
+/**
+ * Parse a tooth id written in `notation` into an FDI number (`"11"` … `"48"`).
+ * Accepts `"teeth-11"`, `"11"`, or a number. Returns `undefined` if unknown.
+ */
+export function parseToothToFdi(
+	tooth: string | number,
+	notation: Notation,
+	palmerQuadrants?: Record<string, string>,
+): string | undefined {
+	const raw = normalizeToothId(tooth);
+	if (!raw) {
+		return undefined;
+	}
+
+	if (notation === "FDI") {
+		return isFdiPermanent(raw) ? raw : undefined;
+	}
+
+	if (notation === "Universal") {
+		return UNIVERSAL_TO_FDI[raw];
+	}
+
+	// Palmer symbols: `1⌋` / `⌋1`, `⌊1`, `⌈1`, `1⌉`
+	const rightSide = raw.match(/^([1-8])([⌋⌉])$/u);
+	if (rightSide) {
+		return `${PALMER_CORNER_TO_QUADRANT[rightSide[2]]}${rightSide[1]}`;
+	}
+	const leftSide = raw.match(/^([⌊⌈])([1-8])$/u);
+	if (leftSide) {
+		return `${PALMER_CORNER_TO_QUADRANT[leftSide[1]]}${leftSide[2]}`;
+	}
+
+	// Palmer text: `1UR`, `6SD`, …
+	const text = raw.match(/^([1-8])([A-Za-z]+)$/);
+	if (text) {
+		const quadrant = quadrantFromPalmerAbbr(text[2], palmerQuadrants);
+		return quadrant ? `${quadrant}${text[1]}` : undefined;
+	}
+
+	return undefined;
+}
+
+export interface ConvertToothNotationOptions {
+	/** Palmer rendering when `to` is `"Palmer"` (default `"text"`). */
+	palmerStyle?: PalmerStyle;
+	/** Palmer text abbreviations (defaults to the active locale). */
+	palmerQuadrants?: Record<string, string>;
+}
+
+/**
+ * Convert a tooth number from one notation to another.
+ * Returns `undefined` when the input cannot be parsed in `from`.
+ *
+ * Palmer text abbreviations that collide across locales (e.g. `UL`, `OR`)
+ * are resolved with `palmerQuadrants`, then the active locale, then any locale.
+ *
+ * @example
+ * convertToothNotation(16, "FDI", "Universal") // "3"
+ * convertToothNotation(3, "Universal", "FDI") // "16"
+ * convertToothNotation("1UR", "Palmer", "FDI") // "11"
+ * convertToothNotation(11, "FDI", "Palmer", { palmerStyle: "symbol" }) // "1⌋"
+ */
+export function convertToothNotation(
+	tooth: string | number,
+	from: Notation,
+	to: Notation,
+	options: ConvertToothNotationOptions = {},
+): string | undefined {
+	const {
+		palmerStyle = "text",
+		palmerQuadrants = getLabels().palmerQuadrants,
+	} = options;
+
+	const fdi = parseToothToFdi(tooth, from, palmerQuadrants);
+	if (!fdi) {
+		return undefined;
+	}
+	return convertFDIToNotation(fdi, to, palmerStyle, palmerQuadrants);
+}
 
 export function mapToCssVars(colors: OdontogramColors) {
 	const cssVars: Record<string, string> = {};
@@ -115,45 +287,10 @@ export function convertFDIToNotation(
 	palmerStyle: PalmerStyle = "text",
 	palmerQuadrants: Record<string, string> = getLabels().palmerQuadrants,
 ) {
-	const num = fdi.replace("teeth-", "");
-
-	const fdiToUniversal: Record<string, number> = {
-		"11": 8,
-		"12": 7,
-		"13": 6,
-		"14": 5,
-		"15": 4,
-		"16": 3,
-		"17": 2,
-		"18": 1,
-		"21": 9,
-		"22": 10,
-		"23": 11,
-		"24": 12,
-		"25": 13,
-		"26": 14,
-		"27": 15,
-		"28": 16,
-		"31": 24,
-		"32": 23,
-		"33": 22,
-		"34": 21,
-		"35": 20,
-		"36": 19,
-		"37": 18,
-		"38": 17,
-		"41": 25,
-		"42": 26,
-		"43": 27,
-		"44": 28,
-		"45": 29,
-		"46": 30,
-		"47": 31,
-		"48": 32,
-	};
+	const num = normalizeToothId(fdi);
 
 	if (notation === "Universal") {
-		return String(fdiToUniversal[num] ?? num);
+		return String(FDI_TO_UNIVERSAL[num] ?? num);
 	}
 
 	if (notation === "Palmer") {
@@ -167,13 +304,7 @@ export function convertFDIToNotation(
 			// Palmer grid corner: ⌋ upper right, ⌊ upper left, ⌉ lower right,
 			// ⌈ lower left. It follows the number on the right side of the mouth
 			// and precedes it on the left side.
-			const corners: Record<string, string> = {
-				"1": "⌋",
-				"2": "⌊",
-				"3": "⌈",
-				"4": "⌉",
-			};
-			const corner = corners[quadrant] ?? "";
+			const corner = PALMER_QUADRANT_TO_CORNER[quadrant] ?? "";
 			return quadrant === "1" || quadrant === "4"
 				? `${tooth}${corner}`
 				: `${corner}${tooth}`;

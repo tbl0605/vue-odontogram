@@ -12,8 +12,10 @@ import {
 } from "../src/labels";
 import {
 	convertFDIToNotation,
+	convertToothNotation,
 	getToothNotations,
 	mapToCssVars,
+	parseToothToFdi,
 } from "../src/utils";
 
 afterEach(() => {
@@ -450,6 +452,27 @@ describe("notation helpers", () => {
 		expect(convertFDIToNotation("teeth-21", "Universal")).toBe("9");
 		expect(convertFDIToNotation("teeth-21", "Palmer")).toBe("1UL");
 		expect(convertFDIToNotation("teeth-21", "FDI")).toBe("21");
+	});
+
+	it("converts between FDI, Universal and Palmer", () => {
+		expect(convertToothNotation(16, "FDI", "Universal")).toBe("3");
+		expect(convertToothNotation(3, "Universal", "FDI")).toBe("16");
+		expect(convertToothNotation("teeth-11", "FDI", "Palmer")).toBe("1UR");
+		expect(convertToothNotation("1UR", "Palmer", "FDI")).toBe("11");
+		expect(convertToothNotation("1 SD", "Palmer", "FDI")).toBe("11");
+		expect(
+			convertToothNotation(11, "FDI", "Palmer", { palmerStyle: "symbol" }),
+		).toBe("1⌋");
+		expect(convertToothNotation("⌈1", "Palmer", "Universal")).toBe("24");
+		expect(convertToothNotation(9, "Universal", "Palmer")).toBe("1UL");
+		expect(
+			convertToothNotation("1UR", "Palmer", "Palmer", {
+				palmerStyle: "symbol",
+			}),
+		).toBe("1⌋");
+		expect(parseToothToFdi("32", "Universal")).toBe("48");
+		expect(convertToothNotation("99", "FDI", "Universal")).toBeUndefined();
+		expect(convertToothNotation("x", "Palmer", "FDI")).toBeUndefined();
 	});
 
 	it("returns complete notation object", () => {

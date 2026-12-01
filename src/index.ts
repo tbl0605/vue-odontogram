@@ -16,6 +16,12 @@ import {
 	resolveLabels,
 	setDefaultLocale,
 } from "./labels";
+import {
+	convertFDIToNotation,
+	convertToothNotation,
+	getToothNotations,
+	parseToothToFdi,
+} from "./utils";
 import type { Locale } from "./types";
 import "./styles.css";
 
@@ -33,8 +39,13 @@ export {
 	getArchHeight,
 	getChartWidth,
 	getViewBox,
+	convertFDIToNotation,
+	convertToothNotation,
+	getToothNotations,
+	parseToothToFdi,
 };
 export type * from "./types";
+export type { ConvertToothNotationOptions } from "./utils";
 
 export default Odontogram;
 
