@@ -9,15 +9,6 @@
 	height: 100%;
 }
 
-.dark-template {
-	width: 100%;
-	height: 100%;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	background-color: #0b0d1a;
-}
-
 .Odontogram {
 	--odontogram-tooltip-bg: rgba(0, 0, 0, 0.85);
 	--odontogram-tooltip-fg: #fff;
@@ -34,7 +25,6 @@
 	--dark-blue: #aab6ff;
 	--base-blue: #d0d5f6;
 	--light-blue: #5361e6;
-	background-color: #0b0d1a;
 	color-scheme: dark;
 	color: #e4e6ef;
 }
