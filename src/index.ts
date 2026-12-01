@@ -38,13 +38,13 @@ export type * from "./types";
 
 export default Odontogram;
 
-export interface VueOdontogramOptions {
+export interface OdontogramPluginOptions {
 	/** Sets the shared default locale (`setDefaultLocale` / `odontogramLocale`). */
 	locale?: Locale;
 }
 
-export const VueOdontogram: Plugin = {
-	install(app: App, options: VueOdontogramOptions = {}) {
+export const OdontogramPlugin: Plugin = {
+	install(app: App, options: OdontogramPluginOptions = {}) {
 		if (options.locale) {
 			setDefaultLocale(options.locale);
 		}

@@ -2,7 +2,7 @@ import { flushPromises, mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Odontogram from "../src/components/Odontogram.vue";
 import { getChartWidth, getViewBox } from "../src/getViewBox";
-import { VueOdontogram } from "../src/index";
+import { OdontogramPlugin } from "../src/index";
 import {
 	getDefaultLocale,
 	getLabels,
@@ -227,7 +227,7 @@ describe("Odontogram", () => {
 
 		// Plugin locale and setDefaultLocale share the same reactive ref.
 		const withPlugin = mount(Odontogram, {
-			global: { plugins: [[VueOdontogram, { locale: "de" }]] },
+			global: { plugins: [[OdontogramPlugin, { locale: "de" }]] },
 		});
 		expect(withPlugin.get("[role=listbox]").attributes("aria-label")).toBe(
 			"Odontogramm",

@@ -41,18 +41,18 @@ function onChange(details) {
 
 ```ts
 import { createApp } from "vue";
-import { VueOdontogram } from "vue-odontogram";
+import { OdontogramPlugin } from "vue-odontogram";
 import "vue-odontogram/style.css";
 
 const app = createApp(App);
-app.use(VueOdontogram, { locale: "fr" }); // optional global default
+app.use(OdontogramPlugin, { locale: "fr" }); // optional global default
 ```
 
 ## Locales
 
 Built-in texts live in `locales.json` (any key becomes a `Locale`), including locale-specific Palmer quadrant abbreviations.
 
-Resolution order: prop `locale` → shared default (`setDefaultLocale` / `app.use(VueOdontogram, { locale })`) → `"en"`.
+Resolution order: prop `locale` → shared default (`setDefaultLocale` / `app.use(OdontogramPlugin, { locale })`) → `"en"`.
 
 ```ts
 import { localeCodes, setDefaultLocale } from "vue-odontogram";
@@ -126,7 +126,7 @@ import Odontogram, {
   getLabels,
   getViewBox,
   setDefaultLocale,
-  VueOdontogram,
+  OdontogramPlugin,
 } from "vue-odontogram";
 import type { Locale, ToothDetail, Notation, Theme } from "vue-odontogram";
 ```

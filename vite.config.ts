@@ -14,7 +14,7 @@ export default defineConfig({
 	build: {
 		lib: {
 			entry: resolve(__dirname, "src/index.ts"),
-			name: "VueOdontogram",
+			name: "OdontogramPlugin",
 			formats: ["es", "cjs"],
 			// `.cjs` because the package is "type": "module".
 			fileName: (format) =>
