@@ -45,7 +45,23 @@ import { VueOdontogram } from "vue-odontogram";
 import "vue-odontogram/style.css";
 
 const app = createApp(App);
-app.use(VueOdontogram);
+app.use(VueOdontogram, { locale: "fr" }); // optional global default
+```
+
+## Locales
+
+Built-in texts live in `locales.json` (`en`, `fr`, `de`, `es`, `it`, `pt`, `nl`), including locale-specific Palmer quadrant abbreviations. Pick a language globally or per component:
+
+```ts
+import { setDefaultLocale } from "vue-odontogram";
+
+setDefaultLocale("fr"); // every Odontogram without a `locale` prop
+```
+
+```vue
+<Odontogram locale="fr" />
+<!-- or override individual strings -->
+<Odontogram locale="en" :labels="{ tooth: 'Dentition unit' }" />
 ```
 
 ## Props
@@ -73,7 +89,8 @@ app.use(VueOdontogram);
 | `teethConditions` | `ToothConditionGroup[]` | — | Pre-color teeth by condition |
 | `readOnly` | `boolean` | `false` | Disable interaction |
 | `showLabels` | `boolean` | `false` | Show condition legend |
-| `labels` | `Partial<OdontogramLabels>` | English texts (`defaultLabels`) | Texts of the tooltip and of the accessibility labels. `frLabels` is a ready-made French set; `toothTypes` translates the tooth type shown in the tooltip (`ToothDetail.type` stays in English). `palmerQuadrants` translates the Palmer text abbreviations (`UR`, `UL`, `LL`, `LR`; `SD`, `SG`, `IG`, `ID` in `frLabels`) |
+| `locale` | `'en' \| 'fr' \| 'de' \| 'es' \| 'it' \| 'pt' \| 'nl'` | global default (`'en'`, or `setDefaultLocale` / plugin option) | Built-in translation set from `locales.json` |
+| `labels` | `Partial<OdontogramLabels>` | — | Partial override of the texts resolved from `locale`. `toothTypes` translates the tooth type shown in the tooltip (`ToothDetail.type` stays in English). `palmerQuadrants` are the Palmer text abbreviations for that locale (e.g. `UR`/`UL`/`LL`/`LR` in `en`, `SD`/`SG`/`IG`/`ID` in `fr`) |
 | `layout` | `'circle' \| 'square'` | `'circle'` | Arch or linear layout |
 | `style` | `CSSProperties` | — | Inline styles on wrapper |
 
@@ -101,8 +118,14 @@ app.use(VueOdontogram);
 ## Exports
 
 ```ts
-import Odontogram, { Odontogram, frLabels, getViewBox, VueOdontogram } from "vue-odontogram";
-import type { ToothDetail, Notation, Theme } from "vue-odontogram";
+import Odontogram, {
+  Odontogram,
+  getLabels,
+  getViewBox,
+  setDefaultLocale,
+  VueOdontogram,
+} from "vue-odontogram";
+import type { Locale, ToothDetail, Notation, Theme } from "vue-odontogram";
 ```
 
 ## Local development

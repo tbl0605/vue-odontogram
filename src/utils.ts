@@ -1,4 +1,4 @@
-import { defaultLabels } from "./labels";
+import { getLabels } from "./labels";
 import type {
 	Notation,
 	OdontogramColors,
@@ -113,7 +113,7 @@ export function convertFDIToNotation(
 	fdi: string,
 	notation: Notation,
 	palmerStyle: PalmerStyle = "text",
-	palmerQuadrants: Record<string, string> = defaultLabels.palmerQuadrants,
+	palmerQuadrants: Record<string, string> = getLabels().palmerQuadrants,
 ) {
 	const num = fdi.replace("teeth-", "");
 

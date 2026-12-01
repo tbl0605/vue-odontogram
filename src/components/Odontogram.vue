@@ -8,7 +8,7 @@ import {
 	teethPaths,
 } from "../data";
 import { getArchHeight, getViewBox } from "../getViewBox";
-import { defaultLabels } from "../labels";
+import { getLabels } from "../labels";
 import type {
 	OdontogramEmits,
 	OdontogramProps,
@@ -51,7 +51,10 @@ const props = withDefaults(defineProps<OdontogramProps>(), {
 
 const emit = defineEmits<OdontogramEmits>();
 
-const text = computed(() => ({ ...defaultLabels, ...props.labels }));
+const text = computed(() => ({
+	...getLabels(props.locale),
+	...props.labels,
+}));
 
 const teethpath = computed(() =>
 	props.layout === "circle" ? teethPaths : NewTeethPaths,

@@ -1,0 +1,125 @@
+{
+	"en": {
+		"odontogram": "Odontogram",
+		"tooth": "Tooth",
+		"type": "Type",
+		"universal": "Universal",
+		"palmer": "Palmer",
+		"palmerQuadrants": { "1": "UR", "2": "UL", "3": "LL", "4": "LR" },
+		"legend": "Tooth condition legend"
+	},
+	"fr": {
+		"odontogram": "Odontogramme",
+		"tooth": "Dent",
+		"type": "Type",
+		"universal": "Universelle",
+		"palmer": "Palmer",
+		"palmerQuadrants": { "1": "SD", "2": "SG", "3": "IG", "4": "ID" },
+		"legend": "Légende des états des dents",
+		"toothTypes": {
+			"Central Incisor": "Incisive centrale",
+			"Lateral Incisor": "Incisive latérale",
+			"Canine": "Canine",
+			"First Premolar": "Première prémolaire",
+			"Second Premolar": "Deuxième prémolaire",
+			"First Molar": "Première molaire",
+			"Second Molar": "Deuxième molaire",
+			"Third Molar": "Troisième molaire"
+		}
+	},
+	"de": {
+		"odontogram": "Odontogramm",
+		"tooth": "Zahn",
+		"type": "Typ",
+		"universal": "Universal",
+		"palmer": "Palmer",
+		"palmerQuadrants": { "1": "OR", "2": "OL", "3": "UL", "4": "UR" },
+		"legend": "Legende der Zahnzustände",
+		"toothTypes": {
+			"Central Incisor": "Zentraler Schneidezahn",
+			"Lateral Incisor": "Seitlicher Schneidezahn",
+			"Canine": "Eckzahn",
+			"First Premolar": "Erster Prämolar",
+			"Second Premolar": "Zweiter Prämolar",
+			"First Molar": "Erster Molar",
+			"Second Molar": "Zweiter Molar",
+			"Third Molar": "Dritter Molar"
+		}
+	},
+	"es": {
+		"odontogram": "Odontograma",
+		"tooth": "Diente",
+		"type": "Tipo",
+		"universal": "Universal",
+		"palmer": "Palmer",
+		"palmerQuadrants": { "1": "SD", "2": "SI", "3": "II", "4": "ID" },
+		"legend": "Leyenda de estados dentales",
+		"toothTypes": {
+			"Central Incisor": "Incisivo central",
+			"Lateral Incisor": "Incisivo lateral",
+			"Canine": "Canino",
+			"First Premolar": "Primer premolar",
+			"Second Premolar": "Segundo premolar",
+			"First Molar": "Primer molar",
+			"Second Molar": "Segundo molar",
+			"Third Molar": "Tercer molar"
+		}
+	},
+	"it": {
+		"odontogram": "Odontogramma",
+		"tooth": "Dente",
+		"type": "Tipo",
+		"universal": "Universale",
+		"palmer": "Palmer",
+		"palmerQuadrants": { "1": "SD", "2": "SS", "3": "IS", "4": "ID" },
+		"legend": "Legenda delle condizioni dentali",
+		"toothTypes": {
+			"Central Incisor": "Incisivo centrale",
+			"Lateral Incisor": "Incisivo laterale",
+			"Canine": "Canino",
+			"First Premolar": "Primo premolare",
+			"Second Premolar": "Secondo premolare",
+			"First Molar": "Primo molare",
+			"Second Molar": "Secondo molare",
+			"Third Molar": "Terzo molare"
+		}
+	},
+	"pt": {
+		"odontogram": "Odontograma",
+		"tooth": "Dente",
+		"type": "Tipo",
+		"universal": "Universal",
+		"palmer": "Palmer",
+		"palmerQuadrants": { "1": "SD", "2": "SE", "3": "IE", "4": "ID" },
+		"legend": "Legenda dos estados dentários",
+		"toothTypes": {
+			"Central Incisor": "Incisivo central",
+			"Lateral Incisor": "Incisivo lateral",
+			"Canine": "Canino",
+			"First Premolar": "Primeiro pré-molar",
+			"Second Premolar": "Segundo pré-molar",
+			"First Molar": "Primeiro molar",
+			"Second Molar": "Segundo molar",
+			"Third Molar": "Terceiro molar"
+		}
+	},
+	"nl": {
+		"odontogram": "Odontogram",
+		"tooth": "Tand",
+		"type": "Type",
+		"universal": "Universeel",
+		"palmer": "Palmer",
+		"palmerQuadrants": { "1": "BR", "2": "BL", "3": "OL", "4": "OR" },
+		"legend": "Legenda van gebitstoestanden",
+		"toothTypes": {
+			"Central Incisor": "Centrale snijtand",
+			"Lateral Incisor": "Laterale snijtand",
+			"Canine": "Hoektand",
+			"First Premolar": "Eerste premolaar",
+			"Second Premolar": "Tweede premolaar",
+			"First Molar": "Eerste molaar",
+			"Second Molar": "Tweede molaar",
+			"Third Molar": "Derde molaar"
+		}
+	}
+}

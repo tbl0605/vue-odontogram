@@ -10,6 +10,9 @@ export type NumberPosition = "inside" | "outside";
 
 export type Theme = "light" | "dark";
 
+/** Built-in translation locales (`src/locales.json`). */
+export type Locale = "en" | "fr" | "de" | "es" | "it" | "pt" | "nl";
+
 export type Placement =
 	| "top"
 	| "top-start"
@@ -101,6 +104,9 @@ export interface OdontogramProps {
 	teethConditions?: ToothConditionGroup[];
 	readOnly?: boolean;
 	showLabels?: boolean;
+	/** Built-in locale. Overrides the global default from `setDefaultLocale`. */
+	locale?: Locale;
+	/** Partial override of the texts resolved from `locale` / the global default. */
 	labels?: Partial<OdontogramLabels>;
 	layout?: "circle" | "square";
 	style?: CSSProperties;

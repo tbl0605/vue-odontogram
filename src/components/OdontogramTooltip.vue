@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
-import { defaultLabels } from "../labels";
+import { getLabels } from "../labels";
 import type { OdontogramTooltipProps } from "../types";
 
 const ARROW_OFFSET = 12;
 const VIEWPORT_PADDING = 8;
 
 const props = defineProps<OdontogramTooltipProps>();
-const text = computed(() => props.labels ?? defaultLabels);
+const text = computed(() => props.labels ?? getLabels());
 
 const tooltipRef = ref<HTMLDivElement | null>(null);
 const coords = ref<{

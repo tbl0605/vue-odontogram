@@ -1,13 +1,21 @@
 import { flushPromises, mount } from "@vue/test-utils";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import Odontogram from "../src/components/Odontogram.vue";
 import { getChartWidth, getViewBox } from "../src/getViewBox";
-import { frLabels } from "../src/labels";
+import {
+	getDefaultLocale,
+	getLabels,
+	setDefaultLocale,
+} from "../src/labels";
 import {
 	convertFDIToNotation,
 	getToothNotations,
 	mapToCssVars,
 } from "../src/utils";
+
+afterEach(() => {
+	setDefaultLocale("en");
+});
 
 describe("Odontogram", () => {
 	it("renders all permanent teeth by default", () => {
@@ -79,7 +87,7 @@ describe("Odontogram", () => {
 
 	it("translates the Palmer text but not the emitted Palmer notation", () => {
 		const wrapper = mount(Odontogram, {
-			props: { showNumbers: true, notation: "Palmer", labels: frLabels },
+			props: { showNumbers: true, notation: "Palmer", locale: "fr" },
 		});
 		const numbers = wrapper.findAll("text").map((text) => text.text());
 
@@ -91,9 +99,25 @@ describe("Odontogram", () => {
 				"teeth-31",
 				"Palmer",
 				"text",
-				frLabels.palmerQuadrants,
+				getLabels("fr").palmerQuadrants,
 			),
 		).toBe("1IG");
+		expect(
+			convertFDIToNotation(
+				"teeth-11",
+				"Palmer",
+				"text",
+				getLabels("de").palmerQuadrants,
+			),
+		).toBe("1OR");
+		expect(
+			convertFDIToNotation(
+				"teeth-21",
+				"Palmer",
+				"text",
+				getLabels("es").palmerQuadrants,
+			),
+		).toBe("1SI");
 		// The notations of the tooth details are always the corner symbols.
 		expect(getToothNotations("teeth-31").palmer).toBe("⌈1");
 	});
@@ -121,7 +145,7 @@ describe("Odontogram", () => {
 		expect(transform("teeth-31")).toContain("scale(-1, -1)");
 	});
 
-	it("displays the texts in English by default and accepts custom labels", async () => {
+	it("displays the texts in English by default and accepts locale / custom labels", async () => {
 		const english = mount(Odontogram);
 		expect(english.get("[role=listbox]").attributes("aria-label")).toBe(
 			"Odontogram",
@@ -132,7 +156,7 @@ describe("Odontogram", () => {
 
 		const french = mount(Odontogram, {
 			props: {
-				labels: frLabels,
+				locale: "fr",
 				teethConditions: [
 					{ label: "Carie", teeth: [], outlineColor: "#000", fillColor: "#f00" },
 				],
@@ -146,13 +170,27 @@ describe("Odontogram", () => {
 			"Dent 11",
 		);
 		expect(french.get("ul").attributes("aria-label")).toBe(
-			frLabels.legend,
+			getLabels("fr").legend,
 		);
 
 		await french.get('[class~="teeth-11"]').trigger("mouseenter");
 		const tooltip = french.get('[role="tooltip"]').text();
 		expect(tooltip).toContain("Dent: 11");
 		expect(tooltip).toContain("Type: Incisive centrale");
+
+		setDefaultLocale("fr");
+		expect(getDefaultLocale()).toBe("fr");
+		const fromDefault = mount(Odontogram);
+		expect(fromDefault.get("[role=listbox]").attributes("aria-label")).toBe(
+			"Odontogramme",
+		);
+
+		const overridden = mount(Odontogram, {
+			props: { locale: "fr", labels: { tooth: "Piece" } },
+		});
+		expect(overridden.get('[class~="teeth-11"]').attributes("aria-label")).toBe(
+			"Piece 11",
+		);
 	});
 
 	it("shrinks the view box for a partial dentition", () => {

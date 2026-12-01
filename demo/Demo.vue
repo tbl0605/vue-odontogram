@@ -3,14 +3,14 @@ import { computed, ref } from "vue";
 import {
 	LABEL_PADDING,
 	VIEW_PADDING,
-	defaultLabels,
-	frLabels,
 	getArchHeight,
 	getChartWidth,
+	getLabels,
 	getViewBox,
 	Odontogram,
 } from "../src";
 import type {
+	Locale,
 	Notation,
 	NumberPosition,
 	PalmerStyle,
@@ -28,13 +28,14 @@ const theme = ref<Theme>("light");
 const maxTeeth = ref(8);
 const showHalf = ref<"full" | "upper" | "lower">("full");
 const french = ref(true);
+const locale = computed<Locale>(() => (french.value ? "fr" : "en"));
 const showNumbers = ref(true);
 const showLabels = ref(false);
 const singleSelect = ref(false);
 const readOnly = ref(false);
 const showTooltip = ref(true);
 
-// Texts of the demo itself (the component texts come from `labels`).
+// Texts of the demo itself (the component texts come from `locale` / `getLabels`).
 const messages = {
 	fr: {
 		intro:
@@ -119,8 +120,8 @@ const messages = {
 		filling: "Filling",
 	},
 };
-const t = computed(() => messages[french.value ? "fr" : "en"]);
-const labels = computed(() => (french.value ? frLabels : defaultLabels));
+const t = computed(() => messages[locale.value]);
+const labels = computed(() => getLabels(locale.value));
 
 const layouts = computed(
 	() =>
@@ -260,7 +261,7 @@ function reset() {
 					:show-numbers="showNumbers"
 					:number-position="numberPosition"
 					:show-labels="showLabels"
-					:labels="labels"
+					:locale="locale"
 					:single-select="singleSelect"
 					:read-only="readOnly"
 					:show-tooltip="showTooltip"
