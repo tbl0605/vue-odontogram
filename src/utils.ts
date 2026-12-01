@@ -258,18 +258,23 @@ export const quadrants: Array<{
 	name: "first" | "second" | "third" | "fourth";
 	transform: string;
 }> = [
+	// Upper Right
 	{
+		
 		name: "first",
 		transform: "",
 	},
+	// Upper Left
 	{
 		name: "second",
 		transform: "translate(840, 0) scale(-1, 1) translate(-55,0)",
 	},
+	// Lower Right
 	{
 		name: "third",
 		transform: "scale(1, -1) translate(0, -150)",
 	},
+	// Lower Left
 	{
 		name: "fourth",
 		transform: "translate(840, 0) scale(-1, -1) translate(-55,-150)",
