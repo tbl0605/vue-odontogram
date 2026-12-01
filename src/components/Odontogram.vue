@@ -356,7 +356,6 @@ const viewBox = computed(() =>
 			xmlns="http://www.w3.org/2000/svg"
 			fill="none"
 			:viewBox="viewBox"
-			class="Odontogram"
 			:style="{
 				width: '100%',
 				height: 'auto',

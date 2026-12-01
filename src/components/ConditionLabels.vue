@@ -4,12 +4,10 @@ import type { ToothConditionGroup } from "../types";
 withDefaults(
 	defineProps<{
 		conditions?: ToothConditionGroup[];
-		labelClass?: string;
 		/** Accessible name of the legend list. */
 		ariaLabel?: string;
 	}>(),
 	{
-		labelClass: "",
 		ariaLabel: "",
 	},
 );
@@ -18,7 +16,6 @@ withDefaults(
 <template>
 	<ul
 		v-if="conditions && conditions.length > 0"
-		:class="labelClass"
 		:style="{
 			display: 'flex',
 			gap: '8px',
