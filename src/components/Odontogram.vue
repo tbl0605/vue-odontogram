@@ -19,7 +19,7 @@ import type {
 } from "../types";
 import {
 	convertFDIToNotation,
-	getToothNotations,
+	getToothDetail,
 	mapToCssVars,
 	quadrants as newQuadrants,
 	oldquadrants,
@@ -96,28 +96,11 @@ function numberTransform(toothName: string, quadrantName: string) {
 	return `translate(${x} ${y}) scale(${sx} ${sy})`;
 }
 
-const toothTypeByName = computed(
-	() => new Map(teethpath.value.map((t) => [t.name, t.type])),
-);
-
-function getToothType(id: string) {
-	const toothName = id.replace("teeth-", "").slice(1);
-	return toothTypeByName.value.get(toothName) ?? "Unknown";
-}
-
 function clampMaxTeeth(value: number | undefined) {
 	if (typeof value !== "number" || Number.isNaN(value)) {
 		return teethpath.value.length;
 	}
 	return Math.max(0, Math.min(teethpath.value.length, Math.floor(value)));
-}
-
-function buildToothDetail(id: string): ToothDetail {
-	return {
-		id,
-		notations: getToothNotations(id),
-		type: getToothType(id),
-	};
 }
 
 const themeColors = computed(() =>
@@ -173,7 +156,7 @@ function emitSelection(updated: Set<string>) {
 		internalSelected.value = updated;
 	}
 	emit("update:selected", selectedArray);
-	emit("change", selectedArray.map(buildToothDetail));
+	emit("change", selectedArray.map(getToothDetail));
 }
 
 function handleToggle(id: string) {
@@ -247,7 +230,7 @@ function handleHover(
 				left: toothBox.left,
 			},
 		},
-		payload: buildToothDetail(id),
+		payload: getToothDetail(id),
 	};
 }
 

@@ -19,7 +19,9 @@ import {
 import {
 	convertFDIToNotation,
 	convertToothNotation,
+	getToothDetail,
 	getToothNotations,
+	getToothType,
 	parseToothToFdi,
 } from "./utils";
 import type { Locale } from "./types";
@@ -41,7 +43,9 @@ export {
 	getViewBox,
 	convertFDIToNotation,
 	convertToothNotation,
+	getToothDetail,
 	getToothNotations,
+	getToothType,
 	parseToothToFdi,
 };
 export type * from "./types";

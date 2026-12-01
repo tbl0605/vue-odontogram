@@ -1,10 +1,17 @@
+import { teethPaths } from "./data";
 import { getLabels, locales } from "./labels";
 import type {
 	Notation,
 	OdontogramColors,
 	PalmerStyle,
 	Placement,
+	ToothDetail,
 } from "./types";
+
+/** Anatomical type by FDI tooth index within a quadrant (`"1"` … `"8"`). */
+const toothTypeByName = new Map(
+	teethPaths.map((tooth) => [tooth.name, tooth.type]),
+);
 
 /** Permanent teeth: FDI → Universal numbering. */
 const FDI_TO_UNIVERSAL: Record<string, number> = {
@@ -195,15 +202,37 @@ export function mapToCssVars(colors: OdontogramColors) {
 }
 
 export function getToothNotations(fdi: string) {
-	const num = fdi.replace("teeth-", "");
-	const universal = convertFDIToNotation(fdi, "Universal");
+	const num = normalizeToothId(fdi);
+	const universal = convertFDIToNotation(num, "Universal");
 	// Language independent, unlike the Palmer text.
-	const palmer = convertFDIToNotation(fdi, "Palmer", "symbol");
+	const palmer = convertFDIToNotation(num, "Palmer", "symbol");
 
 	return {
 		fdi: num,
 		universal,
 		palmer,
+	};
+}
+
+/**
+ * Anatomical tooth type for an FDI id (`"16"`, `"teeth-16"`, …).
+ * Keys match `labels.toothTypes` (e.g. `"First Molar"`).
+ */
+export function getToothType(tooth: string | number): string {
+	const fdi = normalizeToothId(tooth);
+	if (!isFdiPermanent(fdi)) {
+		return "Unknown";
+	}
+	return toothTypeByName.get(fdi.slice(1)) ?? "Unknown";
+}
+
+/** Same payload as the Odontogram `change` event for one tooth. */
+export function getToothDetail(id: string): ToothDetail {
+	const fdi = normalizeToothId(id);
+	return {
+		id: `teeth-${fdi}`,
+		notations: getToothNotations(fdi),
+		type: getToothType(fdi),
 	};
 }
 

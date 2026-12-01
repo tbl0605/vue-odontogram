@@ -13,7 +13,9 @@ import {
 import {
 	convertFDIToNotation,
 	convertToothNotation,
+	getToothDetail,
 	getToothNotations,
+	getToothType,
 	mapToCssVars,
 	parseToothToFdi,
 } from "../src/utils";
@@ -480,6 +482,27 @@ describe("notation helpers", () => {
 			fdi: "48",
 			universal: "32",
 			palmer: "8⌉",
+		});
+	});
+
+	it("resolves anatomical tooth type and detail", () => {
+		expect(getToothType("teeth-16")).toBe("First Molar");
+		expect(getToothType(11)).toBe("Central Incisor");
+		expect(getToothType("99")).toBe("Unknown");
+		expect(getToothType("61")).toBe("Unknown");
+		expect(getToothNotations(" Teeth-48 ")).toEqual({
+			fdi: "48",
+			universal: "32",
+			palmer: "8⌉",
+		});
+		expect(getToothDetail("16")).toEqual({
+			id: "teeth-16",
+			type: "First Molar",
+			notations: {
+				fdi: "16",
+				universal: "3",
+				palmer: "6⌋",
+			},
 		});
 	});
 
